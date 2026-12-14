@@ -1,0 +1,27 @@
+{
+  "name": "pixelpom-web",
+  "private": true,
+  "type": "module",
+  "version": "1.2.0",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "start": "node server/start.mjs",
+    "test": "node ../tests/web.mjs",
+    "portable": "vite build && node server/offline.mjs"
+  },
+  "dependencies": {
+    "esp-web-tools": "10.5.2"
+  },
+  "devDependencies": {
+    "@fontsource/fusion-pixel-12px-monospaced-sc": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "playwright-core": "1.66.0",
+    "prettier": "3.10.2",
+    "rolldown": "1.4.0",
+    "vite": "8.4.2"
+  }
+}

@@ -1,0 +1,24 @@
+PixelPom 1.2.0 · 第三方许可与署名 / Third-party notices
+
+以下文件与本索引位于同一目录。单文件版中可直接搜索文件名。
+The files below are in this directory. In the portable edition, search
+the combined notices for a filename.
+
+刷机网页 / Web installer
+ESP Web Tools 10.5.2 and dependencies · web-notices.txt
+Apache License, Version 2.0 (shared by web and firmware) · esp-web-tools.txt
+
+固件与引导程序 / Firmware and bootloader
+NorthernMan54/JC3248W535EN · MIT · board.txt
+ESP-IDF 5.2.1, drivers and firmware dependencies · firmware-notices.txt
+Newlib runtime, including notices in the Xtensa toolchain · newlib.txt
+LVGL v8.4.0 · MIT · lvgl.txt
+
+字体 / Fonts
+Fusion Pixel 12px Monospaced SC by TakWolf · OFL 1.1 · pixel-font.txt
+Press Start 2P · OFL 1.1 · press-start.txt
+LVGL's Montserrat and Font Awesome glyphs · OFL 1.1 · firmware-notices.txt
+
+壁纸 / Wallpapers
+Bing images remain the property of the named photographers and licensors.
+No Bing photos are included in this package.

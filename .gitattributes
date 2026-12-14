@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.command text eol=lf
+*.cmd text eol=crlf
+*.stl binary
+*.3mf binary
+*.bin binary
+*.wasm binary
+firmware/PixelPom-Installer.html -diff text eol=lf

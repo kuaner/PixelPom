@@ -1,0 +1,31 @@
+# Local tools and generated files
+.DS_Store
+Thumbs.db
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pio/
+sdkconfig.jc3248w535*
+node_modules/
+/firmware/web/dist/
+/firmware/web/public/tools/
+*.log
+*.zip
+*.gcode
+
+# Machine settings and device data
+.local/
+.env
+.env.*
+*.pem
+*.key
+*backup*/
+*备份*/
+*.dump
+*.bin
+!/firmware/src/scenes.bin
+!/firmware/web/public/firmware/bootloader.bin
+!/firmware/web/public/firmware/partitions.bin
+!/firmware/web/public/firmware/ota_data_initial.bin
+!/firmware/web/public/firmware/firmware.bin

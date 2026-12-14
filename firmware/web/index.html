@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff9ed">
+  <title data-en="PixelPom · Pixel Desk Clock">PixelPom · 像素桌面时钟</title>
+  <meta name="description" content="把 JC3248W535 变成一台常亮的像素桌面时钟。试用番茄钟、倒计时与铃声提醒，制作每日壁纸，用 USB 在浏览器刷入固件、校时和配置。" data-en-content="Turn a JC3248W535 into an always-on pixel art desk clock. Try the Pomodoro timer, countdown and alarms, make wallpapers, and install and set up your clock over USB in your browser.">
+  <link rel="icon" href="/tomato.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/tools/install-button.js"></script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="#home" aria-label="PixelPom 首页" data-en-aria-label="PixelPom home"><img src="/tomato.svg" alt="" width="40" height="40">PixelPom</a>
+  <nav aria-label="主导航" data-en-aria-label="Main navigation">
+    <a href="#home" aria-current="page" data-en="Desk clock">桌面时钟</a>
+    <a href="#gallery" data-en="Wallpapers">像素壁纸</a>
+    <a href="#focus" data-en="Pomodoro">番茄工作法</a>
+    <a href="#install" data-en="Install">在线刷机</a>
+  </nav>
+  <button id="language" type="button" aria-label="切换到英文" data-en-aria-label="Switch to Chinese" title="切换到英文" data-en-title="Switch to Chinese">
+    <span lang="zh-CN">中文</span> / <span lang="en">EN</span>
+  </button>
+  <a class="btn compact" href="#configure" data-en="Settings"><i data-icon="sliders"></i>设备配置</a>
+</div></header>
+<main>
+<section id="home" class="hero">
+  <div class="wrap stage">
+    <div class="copy">
+      <div class="eyebrow"><i data-icon="chip"></i> JC3248W535 <b></b> ESP32-S3</div>
+      <h1 data-en=" Desk Clock"><span data-en="Pixel">像素</span>桌面时钟</h1>
+      <p><span data-en="A little scenery for your desk.">把一片风景，放在手边。</span><br><span data-en="Glance at the time, tap to focus, and take a break when the chime rings.">抬眼看时间，轻触开启专注，让铃声提醒你休息。</span></p>
+      <div class="actions"><a class="btn primary" href="#install" data-en="Install now"><i data-icon="download"></i>开始刷机</a><button class="btn" id="try" data-en="Try Pomodoro"><i data-icon="play"></i>试试番茄钟</button></div>
+    </div>
+    <div class="demo">
+      <div class="device">
+        <img src="/desk.webp" alt="橙色斜面桌搭外壳与 3.5 英寸触摸屏" data-en-alt="Orange angled desk case with a 3.5-inch touchscreen" width="1680" height="1400" fetchpriority="high">
+        <canvas id="screen" width="240" height="160" tabindex="0" role="button" aria-label="互动时钟，轻触屏幕展开菜单，或用下方按钮切换模式" data-en-aria-label="Interactive clock. Tap the screen for the menu or use the buttons below to switch modes."></canvas>
+      </div>
+      <div class="modes" role="group" aria-label="切换预览模式" data-en-aria-label="Preview mode">
+        <button data-mode="0" aria-pressed="true" data-en="Clock"><i data-icon="clock"></i>时钟</button>
+        <button data-mode="1" aria-pressed="false" data-en="Pomodoro"><i data-icon="tomato"></i>番茄钟</button>
+        <button data-mode="2" aria-pressed="false" data-en="Timer"><i data-icon="sand"></i>倒计时</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="gallery" class="wrap section">
+  <div class="sectionhead"><h2 data-en="Wallpapers"><i data-icon="mountain"></i>像素壁纸</h2><button class="btn compact" data-art data-en="Wallpaper studio"><i data-icon="magic"></i>壁纸工坊</button></div>
+  <div id="scenes" aria-label="选择壁纸预览" data-en-aria-label="Choose a wallpaper to preview"></div>
+  <div class="gallery-note"><span data-en="Pick a scene to preview it on the clock.">点选壁纸，在时钟上预览</span><button class="text-button" data-art data-bing data-en="Try today’s Bing image ">试试 Bing 每日一图 <i data-icon="arrow"></i></button></div>
+</section>
+<section id="focus" class="section sky"><div class="wrap">
+  <div class="sectionhead"><h2 data-en="Pomodoro guide"><img src="/tomato.svg" alt="">番茄工作法</h2><a class="text-button" href="#configure" data-tab="timing" data-en="Adjust timers ">调整节奏 <i data-icon="arrow"></i></a></div>
+  <div class="guide">
+    <article><div class="sprite" data-sprite="focus"></div><div><h3 data-en=" min focus"><b>25</b> 分钟专注</h3><p data-en="Pick one task. Tap Pomodoro → Start. Jot down any distractions to deal with on your break.">只选一件事。点「番茄 → 开始」，把临时想到的事记下来，留到休息时处理。</p></div></article>
+    <article><div class="sprite" data-sprite="tea"></div><div><h3 data-en=" min break"><b>5</b> 分钟短休</h3><p data-en="The chime marks one Pomodoro. Look into the distance or take a short walk before your next round.">铃声响起，收获一颗番茄。看看远处、起身走走，准备好再开始下一轮。</p></div></article>
+    <article><div class="sprite" data-sprite="tree"></div><div><h3 data-en=" min long break"><b>15</b> 分钟长休</h3><p data-en="Take a longer break after four full rounds. Skipped focus sessions don’t count.">每完成四轮，给自己一段长休。专注中途跳过的轮次不会计入。</p></div></article>
+  </div>
+  <div class="tip" data-en="Tap the clock for the menu. Both timers keep running when you return to the clock face. When an alert appears, tap “Snooze 5 min” or “Dismiss”."><i data-icon="touch"></i>轻触时钟展开菜单。回到时钟页，专注和倒计时仍在后台继续。到点可点「稍后 5 分」或「知道了」。</div>
+</div></section>
+<section class="wrap section setup" id="install">
+  <div class="sectionhead"><h2 data-en="Installation"><i data-icon="usb"></i>在线刷机</h2><span class="edition">PixelPom v1.2.0</span></div>
+  <div class="steps">
+    <article><span class="num">1</span><div><h3 data-en="Connect with a USB data cable">用数据线连接</h3><p data-en="Check that you have a JC3248W535 with an ESP32-S3, 16 MB of flash and 8 MB of PSRAM. Connect it to your computer with a USB-C data cable and open Chrome or Edge.">确认是 JC3248W535 / ESP32-S3，16 MB 闪存、8 MB PSRAM。用能传数据的 USB-C 线连到电脑，打开 Chrome 或 Edge。</p></div></article>
+    <article><span class="num">2</span><div><h3 data-en="Choose the port and install">选择串口并安装</h3><p data-en="Click the button below and choose the new serial port. Select “Install PixelPom” and confirm. Keep the clock plugged in and wait for the success message before closing the dialog.">点击下方按钮，选择刚插入的串口。点「Install PixelPom」并确认安装。等到提示成功再关闭弹窗，期间保持供电。</p></div></article>
+    <article><span class="num">3</span><div><h3 data-en="Set up Wi-Fi once">配网一次，独立运行</h3><p data-en="Choose the same port under Device settings and save your 2.4 GHz Wi-Fi network. The clock will sync on its own. For daily wallpaper, tap Settings → Wi-Fi → Update wallpaper on the clock.">在设备配置中选同一串口，保存 2.4 GHz Wi-Fi。时钟会自行联网校时。想换每日壁纸，在时钟上点「设置 → 网络 → 更新壁纸」。</p></div></article>
+  </div>
+  <div class="notice" data-en=" “Erase device” deletes all saved data, including Wi-Fi credentials, wallpapers and settings. Select it only if you’re ready to erase the device."><strong data-en="Back up your device first. Installation replaces the current firmware.">刷入会覆盖原有固件，请先备份。</strong>「Erase device」会清除所有已保存的数据，包括 Wi-Fi 名称和密码、壁纸及设置。确认可以清除后再勾选。</div>
+  <div class="actions install-actions">
+    <esp-web-install-button manifest="/firmware/manifest.json" id="flasher">
+      <button slot="activate" id="flash" class="btn primary" data-en="Connect and install"><i data-icon="download"></i>连接并刷入</button>
+      <span slot="unsupported" data-en="Use the latest Chrome or Edge on a computer to connect over USB.">请在电脑上使用新版 Chrome 或 Edge 连接 USB。</span>
+      <span slot="not-allowed" data-en="Installation requires HTTPS or localhost.">浏览器需要 HTTPS 或本机 localhost 才能刷机。</span>
+    </esp-web-install-button>
+    <a href="#configure" class="text-button" id="to-config" data-en="Already installed? Set up your clock ">已经刷好，去配置 <i data-icon="arrow"></i></a>
+  </div>
+  <p class="sub" id="flash-help" role="status"></p>
+  <details><summary data-en="Can’t find the serial port or connect to it?">找不到串口或一直连接不上？</summary><p data-en="Close other serial tools and disconnect under Device settings. Try another USB data cable plugged directly into the computer. If that fails, hold BOOT on the back, tap RST, then release BOOT. Select the port again and install. If the clock doesn’t start afterward, tap RST. Use desktop Chrome or Edge with the HTTPS site, localhost or the standalone HTML file.">先关闭其他串口工具和本页的设备配置连接，换一根数据线，直接插电脑。仍失败时，按住背面 BOOT，短按 RST，再松开 BOOT，重新选串口安装。刷完若未自动启动，短按 RST。请用电脑端 Chrome 或 Edge 打开 HTTPS 页面、本机地址或单文件版。</p></details>
+</section>
+<section id="configure" class="section config"><div class="wrap">
+  <div class="sectionhead"><h2 data-en="Device settings"><i data-icon="sliders"></i>设备配置</h2><span class="status" id="state" data-en="Disconnected">未连接</span></div>
+  <div class="connect"><button id="connect" class="btn primary"><i data-icon="usb"></i><span data-en="Connect clock">连接时钟</span></button><p class="sub" id="connection" data-en="Close the installer and choose the same serial port to load your clock’s settings.">先关闭刷机弹窗，再选择同一串口。连接后会读取设备设置。</p><button id="refresh" class="text-button" disabled data-en="Refresh status">刷新状态</button></div>
+  <p id="result" aria-live="polite"></p>
+  <form id="settings" autocomplete="off" novalidate>
+    <fieldset id="controls">
+    <div class="tabs" role="group" aria-label="配置分类" data-en-aria-label="Settings categories">
+      <button type="button" data-tab="display" aria-pressed="true" data-en="Clock &amp; Wi-Fi">时钟与网络</button>
+      <button type="button" data-tab="timing" data-en="Timers &amp; sound">计时与铃声</button>
+      <button type="button" data-tab="alarms" data-en="Alarms">每周闹钟</button>
+    </div>
+    <div class="pane" id="display">
+      <div class="column">
+        <h3 data-en="Clock display">时钟显示</h3>
+        <label class="control" data-en="Device language">设备语言<select name="lang" id="device-language" aria-describedby="language-help"><option value="zh" lang="zh-CN">中文</option><option value="en" lang="en">English</option></select></label>
+        <p class="sub" id="language-help" data-en="To switch the clock to English, tap the clock face, the bottom-right menu item, then the globe marked “English”. Or connect here, choose a language and click “Save all settings”.">连接时钟后选择语言并点「保存全部设置」。也可以轻触表盘，点右下角「设置」，再点地球图标。</p>
+        <label class="control" data-en="Wallpaper">桌面壁纸<select name="scene" id="scene"></select></label>
+        <button type="button" class="text-button" data-art data-en="Make a wallpaper from a photo or Bing ">用照片或 Bing 制作壁纸 <i data-icon="arrow"></i></button>
+        <label class="control" data-en="Brightness ">屏幕亮度 <span class="slider"><input type="range" name="brightness" min="5" max="100" value="75"><output>75%</output></span></label>
+        <label class="check" data-en=" Dim at night "><input type="checkbox" name="night" checked> 夜间调暗 <small data-en="10 PM to 7 AM">22:00 至次日 07:00</small></label>
+        <label class="check" data-en=" Show seconds"><input type="checkbox" name="seconds"> 显示秒数</label>
+        <label class="check" data-en=" Rotate 180° "><input type="checkbox" name="flip"> 旋转 180° <small data-en="SD slot on top by default. Touch rotates too.">默认 SD 卡口朝上，触控同步翻转</small></label>
+      </div>
+      <div class="column">
+        <h3 data-en="Wi-Fi and time sync (NTP)">Wi-Fi 与 NTP 自动校时</h3>
+        <label class="control" data-en="Time zone">时区<select name="tz" id="zone"></select></label>
+        <label class="control" data-en="Network name">网络名称<input name="ssid" type="text" maxlength="32" spellcheck="false" placeholder="选填，仅支持 2.4 GHz" data-en-placeholder="Optional, 2.4 GHz only"></label>
+        <label class="control" data-en="Password">网络密码<input name="password" type="password" autocomplete="new-password" maxlength="63" placeholder="原网络留空则保留密码" data-en-placeholder="Blank keeps saved password"></label>
+        <label class="check" id="forget-row" hidden data-en=" Forget saved network"><input type="checkbox" name="forget"> 忘记已保存的网络</label>
+        <div class="audition"><button class="btn compact" type="button" id="wifi" disabled data-en="Save Wi-Fi only">仅保存 Wi-Fi</button><button class="text-button" type="button" id="sync" disabled data-en="Sync from computer ">离线时用电脑校时 <i data-icon="arrow"></i></button></div>
+        <p class="sub" data-en="Your password goes to the clock over USB only. “Save Wi-Fi only” keeps your time zone, wallpaper and other settings. The clock syncs whenever it connects and every hour afterward, even with this page closed.">密码只通过 USB 写入时钟。仅保存 Wi-Fi 会保留时区、壁纸和其他设置。时钟每次联网及之后每小时自动校时，关掉网页也能运行。</p>
+        <p class="sub" data-en="On the clock, open Settings → Wi-Fi and choose “Sync now”, “Update wallpaper” or “Use local”. To change your time zone or other options here, click “Save all settings” below.">在时钟上点「设置 → 网络」，可以立即校时、开启每日壁纸或切回本地。修改时区等选项请点下方「保存全部设置」。</p>
+      </div>
+    </div>
+    <div class="pane" id="timing" hidden>
+      <div class="column">
+        <h3 data-en="Pomodoro schedule">番茄节奏</h3>
+        <label class="control" data-en="Focus ">专注时长 <span data-en=" min"><input type="number" name="focus" required min="1" max="99" value="25"> 分钟</span></label>
+        <label class="control" data-en="Short break ">短休时长 <span data-en=" min"><input type="number" name="short" required min="1" max="99" value="5"> 分钟</span></label>
+        <label class="control" data-en="Long break ">长休时长 <span data-en=" min"><input type="number" name="long" required min="1" max="99" value="15"> 分钟</span></label>
+        <label class="control" data-en="Long break every ">长休间隔 <span data-en=" rounds"><input type="number" name="rounds" required min="1" max="12" value="4"> 轮</span></label>
+        <label class="check" data-en=" Start the next phase automatically"><input type="checkbox" name="autoNext"> 到点自动进入下一阶段</label>
+      </div>
+      <div class="column"><h3 data-en="Countdown and chimes">独立倒计时与响铃</h3>
+        <label class="control" data-en="Countdown ">倒计时 <span><input aria-label="倒计时分钟" data-en-aria-label="Countdown minutes" type="number" name="minutes" required min="0" max="99" value="10"><span data-en=" min "> 分 </span><input aria-label="倒计时秒数" data-en-aria-label="Countdown seconds" type="number" name="secs" required min="0" max="59" value="0"><span data-en=" sec"> 秒</span></span></label>
+        <label class="control" data-en="Chime">铃声<select name="tone"><option value="0" data-en="Wind chimes">清亮风铃</option><option value="1" data-en="Morning birds">清晨鸟鸣</option><option value="2" data-en="Arcade tune">街机旋律</option></select></label>
+        <label class="control" data-en="Volume ">响铃音量 <span class="slider"><input type="range" name="volume" min="0" max="100" value="35"><output>35%</output></span></label>
+        <div class="audition"><button type="button" class="text-button" id="listen" data-en="Play here"><i data-icon="play"></i>网页试听</button><button type="button" class="text-button" id="sound" disabled data-en="Play on clock">设备试听</button><button type="button" class="text-button" id="stop" disabled data-en="Stop">停止</button></div>
+        <div class="audition"><button type="button" class="btn compact" id="speaker-test" disabled data-en="Three-tone test">设备三音测试</button><span class="sub" data-en="Plays at 40% volume even when muted">固定 40% 音量，静音时也会播放</span></div>
+        <p id="speaker-result" class="sub" role="status" hidden></p>
+        <p class="sub" data-en="Alerts ring for up to 30 seconds. At zero volume, you’ll only see the alert. Changing the current phase length or round count resets that timer’s progress.">闹铃最长响 30 秒。音量为零时只显示提醒。更改当前阶段时长或轮数，会重置对应的计时进度。</p>
+      </div>
+    </div>
+    <div class="pane alarm-pane" id="alarms" hidden><h3 data-en="Repeat weekly">按星期重复</h3><div id="alarm-list"></div><p class="sub" data-en="Alarms use your selected time zone and start working once the clock is synced. Tap “Snooze 5 min” on the screen for another reminder.">闹钟按已设置的本地时间触发。校时后生效，点屏幕上的「稍后 5 分」可再提醒一次。</p></div>
+    </fieldset>
+    <div class="save-row"><button id="save" class="btn primary" disabled data-en="Save all settings"><i data-icon="save"></i>保存全部设置</button><span class="sub" id="save-hint" data-en="You can explore the settings now. Connect your clock to edit and save.">可先浏览设置。请连接时钟后再编辑并保存。</span><progress id="progress" max="1" hidden></progress></div>
+  </form>
+  <details><summary data-en="How does the clock recover after a power cut?">断电后能自动恢复时间吗？</summary><p data-en="Once Wi-Fi is saved, the clock reconnects and syncs when power returns. The first sync may take a minute. Choose “Refresh status” to check. If it’s still waiting, check that you’re on a 2.4 GHz network that allows NTP (UDP port 123). Offline, choose “Sync from computer”. The clock will keep time while powered. Both timers work offline.">保存 Wi-Fi 后，重新通电会自动联网校时。首次同步可能要等几十秒，点「刷新状态」查看。若一直等待，请确认使用 2.4 GHz 网络，且网络允许 NTP（UDP 123）。没有网络时可点「离线时用电脑校时」，保持供电就会继续走时。番茄钟和倒计时随时可用。</p></details>
+  <details><summary data-en="How does daily Bing wallpaper differ from a custom image?">Bing 每日壁纸和自选图片有什么区别？</summary><p data-en="With “Daily Bing wallpaper”, your clock downloads, crops and pixelates a new image over Wi-Fi even when this page is closed. If a download fails, it keeps the last image or shows the lighthouse until the first download succeeds. “Use this image” saves the current studio preview with your adjustments. Your browser processes photos locally. A successful upload replaces the previous custom image.">「每日更新」让联网的时钟直接向 Bing 获取图片，自动裁切并转成像素画，关闭网页也能更新。下载失败会沿用缓存，首次没有缓存时显示灯塔。工坊中的「只用这张」固定保存当前预览，调色参数仅对这张生效。照片在浏览器内处理，上传成功会替换原自选图。</p></details>
+  <details><summary data-en="Why is my alarm silent?">为什么闹钟没有声音？</summary><p data-en="On the clock, tap Settings → Test, or choose “Three-tone test” under Timers &amp; sound above. If you hear three rising notes, the speaker works. Check the alarm time and volume. If the test detects an audio signal but you hear nothing, unplug the power before checking the speaker cable, plug and Speak connector. Never use the battery socket for the speaker.">在时钟上点「设置 → 测试音」，或在上方「计时与铃声」中点「设备三音测试」。听到三个逐渐升高的音，说明扬声器可以发声，请检查闹铃音量和时间。若设备有音频信号但听不到声音，先断电，再检查喇叭插头、线材和板上 Speak 接口。请勿接到电池接口。</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="#home"><img src="/tomato.svg" alt="" width="32" height="32">PixelPom</a>
+  <span data-en="Designed for JC3248W535">为 JC3248W535 设计</span>
+  <a href="https://github.com/NorthernMan54/JC3248W535EN" target="_blank" rel="noreferrer" data-en="Board drivers">板级驱动</a>
+  <a href="https://github.com/esphome/esp-web-tools" target="_blank" rel="noreferrer">ESP Web Tools</a>
+  <a href="https://www.pomodorotechnique.com/" target="_blank" rel="noreferrer" data-en="Pomodoro Technique">番茄工作法</a>
+  <a href="/licenses/index.txt" data-en="Open source licenses">开源许可</a>
+</div></footer>
+<dialog id="studio" aria-labelledby="studio-title">
+  <div class="sectionhead"><h2 id="studio-title" data-en="Wallpaper studio"><i data-icon="magic"></i>壁纸工坊</h2><button class="close" aria-label="关闭壁纸工坊" data-en-aria-label="Close wallpaper studio">×</button></div>
+  <div class="workbench">
+    <div><canvas id="proof" width="240" height="160" aria-label="像素化壁纸效果" data-en-aria-label="Pixel art preview"></canvas><p id="source" class="sub"></p></div>
+    <div class="edit">
+      <div class="editor-buttons"><button class="btn compact" id="pick" data-en="Choose photo">选择照片</button><input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp" hidden><select id="day" aria-label="获取 Bing 壁纸" data-en-aria-label="Get a Bing wallpaper"></select></div>
+      <label data-en="Pixel size ">像素大小 <input type="range" min="0" max="80" value="0" id="coarse"></label>
+      <label data-en="Darken ">压暗程度 <input type="range" min="0" max="80" value="22" id="shade"></label>
+      <label data-en="Colors ">色彩数量 <input type="range" min="8" max="96" value="48" step="4" id="palette"></label>
+      <label data-en="Dithering ">抖动纹理 <input type="range" min="0" max="100" value="35" id="dither"></label>
+      <p class="sub" data-en="Your browser crops photos to 3:2 around the center. Bing images are for personal viewing only. Respect each image’s license.">照片仅在本页处理，居中裁切为 3:2。Bing 图片请遵守原图授权，仅供个人欣赏。</p>
+    </div>
+  </div>
+  <p id="work-message" role="status"></p>
+  <div class="actions"><button class="btn primary" id="use-art" disabled data-en="Use this image">只用这张</button><button class="btn" id="daily" data-en="Daily Bing wallpaper">Bing 每日更新</button></div>
+  <p class="sub" data-en="Save your choice under Device settings. Daily updates require Wi-Fi. The clock downloads and pixelates each image automatically.">选好后到设备配置中保存。每日更新需要 Wi-Fi，时钟会自行取图和调色。</p>
+</dialog>
+<div role="status" id="toast" hidden></div>
+</body></html>
