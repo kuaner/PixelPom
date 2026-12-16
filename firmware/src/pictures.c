@@ -81,6 +81,9 @@ bool store_picture(int scene, const uint16_t *image, int date) {
 int picture_date(int scene) {
     return scene >= CUSTOM && scene <= BING ? cache[scene - CUSTOM].current.date : 0;
 }
+uint32_t picture_revision(int scene) {
+    return scene >= CUSTOM && scene <= BING ? cache[scene - CUSTOM].current.generation : 0;
+}
 const uint16_t *scene_pixels(int scene) {
     if (scene >= 0 && scene < LOCAL_SCENES)
         return scenes + scene * PIXELS;

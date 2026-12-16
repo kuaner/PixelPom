@@ -1,4 +1,4 @@
-# PixelPom 像素桌面时钟 · 1.2.0
+# PixelPom 像素桌面时钟 · 1.3.0
 
 **[即开即刷](PixelPom-Installer.html)** · [固件镜像](web/public/firmware/) · [中英文设备界面对照](docs/languages.png) · [English quick start](#english-quick-start) · [English web preview](docs/web-en.png)
 

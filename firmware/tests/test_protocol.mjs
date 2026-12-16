@@ -67,7 +67,7 @@ async function exercise(board) {
   const unix = 1797112800
   const request = (cmd, fields) => port.request(cmd, fields)
   const hello = await port.connect()
-  assert.equal(hello.version, '1.2.0')
+  assert.equal(hello.version, '1.3.0')
   assert.equal(hello.config.lang, 'zh')
   assert.equal(hello.synced, false)
   assert.equal(hello.config.countdown, 600)

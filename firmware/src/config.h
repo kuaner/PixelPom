@@ -1,7 +1,7 @@
 #pragma once
 #include "desk.h"
 #include "cJSON.h"
-#define VERSION "1.2.0"
+#define VERSION "1.3.0"
 
 typedef struct {
     settings_t ui;

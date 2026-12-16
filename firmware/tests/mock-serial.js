@@ -32,7 +32,7 @@
 
   class MockPort extends EventTarget {
     state = {
-      version: '1.2.0', online: false, synced: false, custom: false, daily: false, audio: true,
+      version: '1.3.0', online: false, synced: false, custom: false, daily: false, audio: true,
       networkInitialized: true, ntp: false, today: false, audioTests: 0, audioErrors: 0,
       config: {
         lang: 'zh',

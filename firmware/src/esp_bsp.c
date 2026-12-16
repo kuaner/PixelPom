@@ -540,3 +540,15 @@ void bsp_display_unlock(void)
 {
     lvgl_port_unlock();
 }
+
+void bsp_display_set_flip(bool flip)
+{
+    lv_disp_rot_t rot = flip ? LV_DISP_ROT_90 : LV_DISP_ROT_270;
+    if (disp) {
+        lvgl_port_set_rotation(disp, rot);
+    }
+    if (tp && tp->config.user_data) {
+        bsp_touch_int_t *touch_ctx = (bsp_touch_int_t *)tp->config.user_data;
+        touch_ctx->rotate = rot;
+    }
+}

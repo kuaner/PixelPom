@@ -90,6 +90,7 @@ typedef struct {
  */
 esp_err_t lvgl_port_init(const lvgl_port_cfg_t *cfg);
 uint32_t lcd_transfers(void);
+void lvgl_port_set_rotation(lv_disp_t *disp, lv_disp_rot_t rot);
 
 /**
  * @brief Deinitialize LVGL portation

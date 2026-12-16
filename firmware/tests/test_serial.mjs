@@ -11,7 +11,7 @@ test('serial handshake retries boot, tolerates logs and fragmented UTF-8, closes
   const port = new PixelPort(() => assert.fail('manual close should not signal a lost device'))
   board.dropNext = 1
   const hello = await port.connect()
-  assert.equal(hello.version, '1.2.0')
+  assert.equal(hello.version, '1.3.0')
   assert.equal(hello.config.focus, 25)
   assert.deepEqual(board.calls.map(c => c.cmd), ['get', 'get'])
   assert.equal(board.options.baudRate, 115200)

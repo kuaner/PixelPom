@@ -370,6 +370,18 @@ void lvgl_port_flush_ready(lv_disp_t *disp)
     lv_disp_flush_ready(disp->driver);
 }
 
+void lvgl_port_set_rotation(lv_disp_t *disp, lv_disp_rot_t rot)
+{
+    if (!disp || !disp->driver || !disp->driver->user_data) {
+        return;
+    }
+    lvgl_port_display_ctx_t *disp_ctx = (lvgl_port_display_ctx_t *)disp->driver->user_data;
+    if (disp_ctx->sw_rotate != rot) {
+        disp_ctx->sw_rotate = rot;
+        lv_obj_invalidate(lv_scr_act());
+    }
+}
+
 /*******************************************************************************
 * Private functions
 *******************************************************************************/
@@ -565,7 +577,7 @@ static void lvgl_port_flush_callback(lv_disp_drv_t *drv, const lv_area_t *area, 
                 x_start_tmp += max_width;
             } else if (LV_DISP_ROT_270 == rotate) {
                 x_end_tmp -= max_width;
-            } if (LV_DISP_ROT_NONE == rotate) {
+            } else if (LV_DISP_ROT_NONE == rotate) {
                 y_start_tmp += max_height;
             } else {
                 y_end_tmp -= max_height;

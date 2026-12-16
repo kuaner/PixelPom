@@ -115,6 +115,12 @@ bool bsp_display_lock(uint32_t timeout_ms);
  */
 void bsp_display_unlock(void);
 
+/**
+ * @brief Flip display and touch coordinates by 180 degrees in landscape mode.
+ *        Must be called while holding the display lock.
+ */
+void bsp_display_set_flip(bool flip);
+
 #ifdef __cplusplus
 }
 #endif

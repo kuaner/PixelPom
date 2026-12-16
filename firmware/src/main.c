@@ -5,6 +5,7 @@
 #include "display.h"
 #include "esp_heap_caps.h"
 #include "lv_port.h"
+#include "ui_lvgl.h"
 #include "nvs.h"
 #include "nvs_flash.h"
 #include <string.h>
@@ -12,14 +13,12 @@
 static desk_t desk;
 static config_t saved;
 static nvs_handle_t handle;
-static lv_obj_t *canvas;
-static uint16_t *frame;
-static uint32_t *lcd;
 static bool audio;
 static uint64_t save_at;
 static int last_brightness = -1;
 static uint32_t ringing, touches;
 static uint8_t ringing_tone, ringing_volume;
+
 void runtime_status(cJSON *reply) {
     cJSON_AddNumberToObject(reply, "uptime", monotonic_ms() / 1000);
     cJSON_AddNumberToObject(reply, "unix", time(NULL));
@@ -78,8 +77,12 @@ static bool commit(config_t *cfg, bool wifi_only) {
         return false;
     }
     saved = *cfg;
-    if (!wifi_only)
-        desk_configure(&desk, &cfg->ui, monotonic_ms());
+    if (!wifi_only) {
+        uint64_t ms = monotonic_ms();
+        struct tm t;
+        desk_configure(&desk, &cfg->ui, ms);
+        ui_lvgl_on_config_changed(ms, calendar(&t, desk.options.tz));
+    }
     desk.configured = saved.ssid[0] != 0;
     desk.dirty = false;
     bsp_display_unlock();
@@ -94,15 +97,17 @@ bool commit_config(const config_t *cfg) {
 bool commit_wifi(config_t *cfg) {
     return commit(cfg, true);
 }
-/* Coalesce consecutive local brightness, alarm and duration taps. */
+/* Coalesce consecutive local brightness, alarm and duration changes. */
 static void save_local(lv_timer_t *timer) {
+    (void)timer;
     if (!desk.dirty || monotonic_ms() < save_at)
         return;
     saved.ui = desk.options;
     desk.dirty = !persist(&saved);
     save_at = monotonic_ms() + 15000;
 }
-static void redraw(lv_timer_t *timer) {
+static void tick_and_sync(lv_timer_t *timer) {
+    (void)timer;
     struct tm t;
     const struct tm *local = calendar(&t, desk.options.tz);
     uint64_t ms = monotonic_ms();
@@ -133,30 +138,16 @@ static void redraw(lv_timer_t *timer) {
         bsp_display_brightness_set(brightness);
         last_brightness = brightness;
     }
-    desk_render(&desk, frame, scene_pixels(desk.options.scene), ms, local);
-    /* A pair of physical pixels is one aligned word. LVGL uses byte-swapped RGB565. */
-    for (int y = 0; y < 160; y++) {
-        uint32_t *row = lcd + y * 480;
-        for (int x = 0; x < 240; x++) {
-            int pos = y * 240 + x;
-            uint32_t c = __builtin_bswap16(frame[desk.options.flip ? PIXELS - 1 - pos : pos]);
-            row[x] = row[x + 240] = c | (c << 16);
-        }
-    }
-    lv_obj_invalidate(canvas);
+    ui_lvgl_sync(ms, local);
 }
-static void tapped(lv_event_t *event) {
-    lv_point_t p;
-    lv_indev_get_point(lv_indev_get_act(), &p);
-    uint64_t ms = monotonic_ms();
-    struct tm t;
-    desk_tick(&desk, ms, calendar(&t, desk.options.tz));
+static void on_ui_interaction(bool mark_dirty) {
     ++touches;
-    int x = p.x / 2, y = p.y / 2;
-    desk_tap(&desk, desk.options.flip ? 239 - x : x, desk.options.flip ? 159 - y : y, ms);
-    if (desk.dirty)
-        save_at = ms + 1500;
-    redraw(NULL);
+    if (mark_dirty) {
+        desk.dirty = true;
+        save_at = monotonic_ms() + 1500;
+        last_brightness = -1;
+    }
+    tick_and_sync(NULL);
 }
 void app_main(void) {
     desk_defaults(&saved.ui);
@@ -173,25 +164,20 @@ void app_main(void) {
     bsp_display_cfg_t cfg = {
         .lvgl_port_cfg = ESP_LVGL_PORT_INIT_CONFIG(),
         .buffer_size = EXAMPLE_LCD_QSPI_H_RES * EXAMPLE_LCD_QSPI_V_RES,
-        .rotate = LV_DISP_ROT_270,
+        .rotate = saved.ui.flip ? LV_DISP_ROT_90 : LV_DISP_ROT_270,
     };
-    cfg.lvgl_port_cfg.task_stack = 8192;
-    cfg.lvgl_port_cfg.task_max_sleep_ms = 30;
+    cfg.lvgl_port_cfg.task_stack = 12288;
+    cfg.lvgl_port_cfg.task_max_sleep_ms = 15;
     if (!bsp_display_start_with_config(&cfg))
-        return;
-    frame = heap_caps_malloc(PIC_SIZE, MALLOC_CAP_SPIRAM);
-    lcd = heap_caps_malloc(4 * PIC_SIZE, MALLOC_CAP_SPIRAM);
-    if (!frame || !lcd)
         return;
     audio = chime_init();
     bsp_display_lock(0);
-    canvas = lv_canvas_create(lv_scr_act());
-    lv_canvas_set_buffer(canvas, lcd, 480, 320, LV_IMG_CF_TRUE_COLOR);
-    lv_obj_add_flag(canvas, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_clear_flag(canvas, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_add_event_cb(canvas, tapped, LV_EVENT_CLICKED, NULL);
-    redraw(NULL);
-    lv_timer_create(redraw, 250, NULL);
+    if (!ui_lvgl_init(&desk, on_ui_interaction)) {
+        bsp_display_unlock();
+        return;
+    }
+    tick_and_sync(NULL);
+    lv_timer_create(tick_and_sync, 100, NULL);
     lv_timer_create(save_local, 500, NULL);
     bsp_display_unlock();
     network_start();

@@ -1,4 +1,4 @@
-PixelPom 1.2.0 · 第三方许可与署名 / Third-party notices
+PixelPom 1.3.0 · 第三方许可与署名 / Third-party notices
 
 以下文件与本索引位于同一目录。单文件版中可直接搜索文件名。
 The files below are in this directory. In the portable edition, search
@@ -17,6 +17,8 @@ LVGL v8.4.0 · MIT · lvgl.txt
 字体 / Fonts
 Fusion Pixel 12px Monospaced SC by TakWolf · OFL 1.1 · pixel-font.txt
 Press Start 2P · OFL 1.1 · press-start.txt
+Noto Sans CJK SC · OFL 1.1 · noto-sans-cjk.txt
+Outfit · OFL 1.1 · outfit-font.txt
 LVGL's Montserrat and Font Awesome glyphs · OFL 1.1 · firmware-notices.txt
 
 壁纸 / Wallpapers
